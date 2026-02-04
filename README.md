@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+## 🚀 Instrucciones para correr el proyecto en local
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Requisitos previos
 
-Currently, two official plugins are available:
+Antes de comenzar, asegúrate de tener instalado:
+- [Node.js](https://nodejs.org/) (versión 16 o superior)
+- [npm](https://www.npmjs.com/) (viene incluido con Node.js)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Pasos para instalación
 
-## React Compiler
+1. **Clona el repositorio**
+   ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   cd tetst-vinneren
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. **Instala las dependencias**
+   ```bash
+   npm install
+   ```
 
-## Expanding the ESLint configuration
+3. **Inicia el servidor de desarrollo**
+   ```bash
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+4. **Abre tu navegador**
+   
+   La aplicación estará disponible en: `http://localhost:5173/`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Comandos disponibles
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Crea una versión de producción
+- `npm run preview` - Previsualiza la versión de producción
+- `npm run lint` - Ejecuta el linter para verificar el código
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Características de la aplicación
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- ✅ Consumo de API REST desde [Fake Store API](https://fakestoreapi.com/products)
+- ✅ Búsqueda en tiempo real de productos (case-insensitive)
+- ✅ Diseño responsivo con Bootstrap 5
+- ✅ Desarrollado con React 18 + TypeScript + Vite
+- ✅ Estados de carga y manejo de errores
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Solución de problemas
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Si encuentras algún error durante la instalación:
+
+1. Asegúrate de tener la versión correcta de Node.js:
+   ```bash
+   node --version
+   ```
+
+2. Limpia la caché de npm e instala nuevamente:
+   ```bash
+   rm -rf node_modules package-lock.json
+   npm install
+   ```
+
+3. Si el puerto 5173 está ocupado, Vite automáticamente usará otro puerto disponible.
